@@ -82,6 +82,9 @@ Projeto desenvolvido para o desafio da **DIO**, focado em compreender os mecanis
 ```text
 .
 ├── README.md
+├── baseline_hashes.txt
+├── scripts/
+│   └── demo_cripto.py
 └── imagens/
     ├── 01-ambiente-venv-hashes.png
     ├── 02-criptografia-fim.png
