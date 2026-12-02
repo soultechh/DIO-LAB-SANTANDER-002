@@ -11,24 +11,30 @@ Projeto desenvolvido para o desafio da **DIO**, focado em compreender os mecanis
 
 ## 1. Preparação do Ambiente de Estudo
 
-* **Isolamento:** Testes e estudos conduzidos exclusivamente em máquina virtual (VirtualBox) com **Snapshot limpo** criado previamente e sem acesso a arquivos pessoais ou redes corporativas.
-* **Ambiente Python:** Uso de ambiente isolado (`venv`) para manter dependências separadas do sistema operacional.
+* **Isolamento:** Testes e estudos conduzidos exclusivamente em máquina virtual (VirtualBox — Kali Linux) com **Snapshot limpo (`Limpo`)** criado previamente e pasta isolada (`~/lab-defesa/arquivos_teste`) contendo apenas arquivos fictícios (`relatorio.txt` e `clientes.txt`).
+* **Ambiente Python (`venv`):** Criação e ativação de ambiente virtual isolado (`.venv`) para instalar bibliotecas sem alterar o Python do sistema operacional (`which python3` apontando para `.venv/bin/python3`).
+* **Baseline de Integridade (FIM):** Geração prévia das assinaturas criptográficas SHA-256 (`sha256sum arquivos_teste/* > baseline_hashes.txt`) para permitir a detecção imediata de qualquer alteração não autorizada nos arquivos.
+
+![images/01-ambiente-venv-hashes.png](01-ambiente-venv-hashes.png)
 
 ---
 
-## 2. Análise Conceitual — Ransomware
+## 2. Análise Conceitual e Prática — Criptografia Simétrica e Detecção de Ransomware
 
 ### Como a ameaça opera
-* **Criptografia de arquivos:** Um ransomware busca arquivos específicos em diretórios do usuário e aplica algoritmos criptográficos (em simulações educacionais, geralmente criptografia simétrica como AES/Fernet; em ataques reais, costuma-se combinar criptografia simétrica para velocidade com assimétrica para proteger a chave).
-* **Nota de resgate:** Após indisponibilizar os dados, exibe ou cria um arquivo de texto exigindo pagamento pela chave de descriptografia.
+* **Criptografia de arquivos:** Um ransomware busca arquivos específicos e aplica criptografia para torná-los inacessíveis (em simulações educacionais, geralmente criptografia simétrica com AES/Fernet; em ataques reais, combina-se criptografia simétrica com assimétrica para proteger a chave).
+* **Nota de resgate:** Após indisponibilizar os dados, exibe ou grava uma mensagem exigindo pagamento pela chave.
 * **Mapeamento MITRE ATT&CK:** `T1486` (*Data Encrypted for Impact*).
 
-### Sinais de Detecção (Blue Team / SOC)
-* Alteração ou renomeação em massa de arquivos em um curto intervalo de tempo (pico anormal de I/O em disco).
-* Criação repentina de arquivos de aviso em múltiplos diretórios.
-* Processos desconhecidos acessando pastas sensíveis do usuário (`Documentos`, `Desktop`, compartilhamentos de rede).
+### Experimentos Defensivos Executados no Lab
+1. **Demonstração de criptografia simétrica (`demo_cripto.py`):** Utilização da biblioteca `cryptography` (`Fernet`) em memória para gerar uma chave simétrica única, cifrar um dado fictício (`gAAAAA...`) e recuperá-lo apenas com a chave correspondente — comprovando na prática que, sem a chave, não há recuperação sem backup.
+2. **Validação de Integridade (FIM — Blue Team):** Execução de `sha256sum -c baseline_hashes.txt` antes e após uma alteração simulada em `arquivos_teste/relatorio.txt`. O sistema detectou imediatamente a adulteração (`FAILED` — *1 computed checksum did NOT match*).
 
-> *Espaço para registrar observações e aprendizados práticos das aulas de Ransomware.*
+### Lição de Resiliência (Backup 3-2-1-1-0)
+* Um backup salvo apenas em pasta compartilhada na mesma rede pode ser criptografado ou apagado durante a movimentação lateral de um ransomware.
+* A proteção efetiva exige a estratégia **3-2-1-1-0**: **3** cópias dos dados, em **2** mídias distintas, **1** cópia fora do local (*offsite*), **1** cópia **offline (*air-gapped*) ou imutável (WORM)** e **0** erros (testes periódicos de restauração).
+
+![images/02-criptografia-fim.png](02-criptografia-fim.png)
 
 ---
 
@@ -71,4 +77,8 @@ Projeto desenvolvido para o desafio da **DIO**, focado em compreender os mecanis
 ```text
 .
 ├── README.md
+├── scripts/
+│   └── demo_cripto.py
 └── images/
+    ├── 01-ambiente-venv-hashes.png
+    └── 02-criptografia-fim.png
