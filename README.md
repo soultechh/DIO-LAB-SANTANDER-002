@@ -15,7 +15,7 @@ Projeto desenvolvido para o desafio da **DIO**, focado em compreender os mecanis
 * **Ambiente Python (`venv`):** Criação e ativação de ambiente virtual isolado (`.venv`) para instalar bibliotecas sem alterar o Python do sistema operacional (`which python3` apontando para `.venv/bin/python3`).
 * **Baseline de Integridade (FIM):** Geração prévia das assinaturas criptográficas SHA-256 (`sha256sum arquivos_teste/* > baseline_hashes.txt`) para permitir a detecção imediata de qualquer alteração não autorizada nos arquivos.
 
-![images/01-ambiente-venv-hashes.png](01-ambiente-venv-hashes.png)
+![01-ambiente-venv-hashes.png](imagens/01-ambiente-venv-hashes.png)
 
 ---
 
@@ -34,7 +34,7 @@ Projeto desenvolvido para o desafio da **DIO**, focado em compreender os mecanis
 * Um backup salvo apenas em pasta compartilhada na mesma rede pode ser criptografado ou apagado durante a movimentação lateral de um ransomware.
 * A proteção efetiva exige a estratégia **3-2-1-1-0**: **3** cópias dos dados, em **2** mídias distintas, **1** cópia fora do local (*offsite*), **1** cópia **offline (*air-gapped*) ou imutável (WORM)** e **0** erros (testes periódicos de restauração).
 
-![images/02-criptografia-fim.png](02-criptografia-fim.png)
+![02-criptografia-fim.png](imagens/02-criptografia-fim.png)
 
 ---
 
