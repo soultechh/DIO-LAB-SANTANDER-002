@@ -1,0 +1,2 @@
+305c85e3a8a9bd706de2276679122d53fbcd8a84ff10963e88911218991ccf52  arquivos_teste/clientes.txt
+82725568b2b1ca762b22324a51fa82492c855885d3e65e74e30afa8975aff9e1  arquivos_teste/relatorio.txt
