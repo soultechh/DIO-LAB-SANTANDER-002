@@ -51,7 +51,12 @@ Projeto desenvolvido para o desafio da **DIO**, focado em compreender os mecanis
 * Conexões de saída inesperadas para servidores de e-mail (portas `587`, `465`, `25`) originadas por processos não autorizados (como interpretadores de script).
 * Criação de arquivos ocultos ou temporários com crescimento contínuo de tamanho.
 
-> *Espaço para registrar observações e aprendizados práticos das aulas de Keylogger.*
+### Experimentos Defensivos Executados no Lab (Blue Team)
+1. **Auditoria de processos em segundo plano (`ps aux`):** Verificação de processos ativos no sistema (inclusive processos sem terminal/janela visível via flag `x`), confirmando ausência de scripts não autorizados em execução.
+2. **Auditoria de conexões de rede (`sudo ss -tunap`):** Inspeção das conexões TCP/UDP ativas associadas aos respectivos PIDs/processos. No baseline limpo do laboratório, foram observadas apenas conexões legítimas do `NetworkManager` (UDP portas `68 → 67`, protocolo DHCP).
+3. **Critério de resposta a incidentes (SOC):** Caso um interpretador de script (`python3`) aparecesse com conexão ativa na porta `587` (SMTP) para um IP externo desconhecido, a conduta correta seria conter/isolar o tráfego de saída no firewall, preservar evidências (PID, caminho do arquivo e IP de destino) e avaliar eventual exposição de dados pessoais (LGPD, Art. 48).
+
+![03-monitoramento-processos-rede.png](imagens/03-monitoramento-processos-rede.png)
 
 ---
 
@@ -77,8 +82,7 @@ Projeto desenvolvido para o desafio da **DIO**, focado em compreender os mecanis
 ```text
 .
 ├── README.md
-├── scripts/
-│   └── demo_cripto.py
-└── images/
+└── imagens/
     ├── 01-ambiente-venv-hashes.png
-    └── 02-criptografia-fim.png
+    ├── 02-criptografia-fim.png
+    └── 03-monitoramento-processos-rede.png
